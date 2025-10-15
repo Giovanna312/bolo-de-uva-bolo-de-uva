@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bolo de uva</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+    <br><section id="Cadastro" class="products">
+       <p>Cadastro</p>
+       <form method="post">
+       <label>Nome</label>
+       <input type="text" id="Nome" placeholder="Seu nome aqui" required>
+
+       <br><label>Nascimento</label>
+       <input type="date" id="Nascimentoo" placeholder="Seu nascimento aqui" required>
+
+       <br><label>Telefone</label>
+       <input type="tel" id="Telefone" placeholder="Seu telefone aqui" required>
+
+       <br><label>Endereço</label>
+       <input type="text" id="Endereço" placeholder="Seu endereço aqui" required>
+
+       <br><button type="submit" id="enviarbotao" class="btn-cadastro">Enviar</button>
+
+       </form>
+       <script>
+        function cadastrar(){
+            //pegando o valor das variaveis da formula
+            let nome = document.getElementById('nome').value
+            let nascimento = document.getElementById('nascimento').value
+            let telefone = document.getElementById('telefone').value
+            let endereço = document.getElementById('endereço').value
+            var token = "5e1a0b851e9e47b19251dc59df072ece"; // substitua pelo seu token do crudcrud.com
+    // Exemplo de requisição GET para listar pessoas
+    fetch("https://crudcrud.com/api/"+token+"/pessoas")
+        .then(response => response.json())
+        .then(data => console.log("Lista de pessoas:", data))
+        .catch(error => console.error("Erro no GET:", error));
+
+    // Exemplo de requisição POST para adicionar uma nova pessoa
+    fetch("https://crudcrud.com/api/"+token+"/pessoas", {
+        // metodo de requisição (get, post, put, delete)
+        method: "POST",
+        // cabeçalho da requisição(tipo de conteudo, autorizações, etc...)
+        headers: {
+            "Content-Type": "application/json"
+        },
+        // corpo da requisição (dados que serão enviados)
+        body: JSON.stringify({
+            logradouro: "Rua Exemplo",
+            bairro: "Laranjeiras",
+            cidade: "Rio do Sul"
+        })
+        })
+        .then(response => response.json())
+        .then(data => console.log("pessoa criado:", data))
+        .catch(error => console.error("Erro no POST:", error));
+
+    // Exemplo de requisição POST para adicionar uma nova pessoa
+    fetch("https://crudcrud.com/api/"+token+"/pessoas", {
+        // metodo de requisição (get, post, put, delete)
+        method: "POST",
+        // cabeçalho da requisição(tipo de conteudo, autorizações, etc...)
+        headers: {
+            "Content-Type": "application/json"
+        },
+        // corpo da requisição (dados que serão enviados)
+        body: JSON.stringify({
+            nome: nome,
+            nascimento: nascimento, 
+            endereco: endereco,
+            telefone: telefone
+        })
+        })
+        .then(response => response.json())
+        .then(data => console.log("pessoa criado:", data))
+        .catch(error => console.error("Erro no POST:", error))
+        .finally(() => {
+            // redirecionar para a pagina inicial
+            window.location.href = "index.php";
+        });
+
+        // Exemplo de requisição DELETE para remover uma pessoa
+        fetch("https://crudcrud.com/api/"+token+"/pessoas/68efd2e8662a3f03e8a681c8", {
+            method: "DELETE"
+            })
+            .then(() => console.log("Pessoa deletado com sucesso"))
+            .catch(error => console.error("Erro no DELETE:", error));
+        }
+       
+       
+       </script>
+
+       
+     </section>
+
+</body>
+</html>
